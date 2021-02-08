@@ -16,7 +16,11 @@ For services running in Azure environment, there are 4 scenarios.   For simplici
 
 - Azure Storage is not in Vnet/Subnet.  In this case, it is App Services **Possible Outbound IP addresses**.
 - App Services does not have Vnet integration enabled.  It is the same as above.
-- App Services with Vnet integration enabled and Azure Storage is in Vnet/Subnet but **without** Microsoft.Storage Service Endpoint enabled.  It is the same as above.
-- App Services with Vnet integration enabled and Azure Storage is in Vnet/Subnet **with** Microsoft.Storage Service Endpoint enabled.   The ip will be IPv6 embedded with Vnet/Subnet and private IP info of the App Service injected into VNet/SubNet.  Note that the Vnet/SubNet of App Services and Storage do not have to be the same Vnet or SubNet.  Also note that, if the destination service is Azure Keyvault, replace Microsoft.Storage with Microsoft.Keyvault and so on.
+- App Services **with** Vnet integration enabled and Azure Storage is in Vnet/Subnet but **without** Microsoft.Storage Service Endpoint enabled.  It is the same as above.
+- App Services **with** Vnet integration enabled and Azure Storage is in Vnet/Subnet **with** Microsoft.Storage Service Endpoint enabled.   The ip will be IPv6 embedded with Vnet/Subnet and private IP info of the App Service injected into VNet/SubNet.  
+
+**Note**: the Vnet/SubNet of App Services and Storage do not have to be the same Vnet or SubNet.
+
+**Note**: if the destination service is Azure Keyvault, replace Microsoft.Storage with Microsoft.Keyvault ServiceEndpoint and so on.
 
 
