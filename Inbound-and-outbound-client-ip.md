@@ -6,8 +6,8 @@ For clients not running in Azure environment, the client ip is a typical outboun
 For clients running in Azure environment, there are 3 scenarios.   For simplicity, we will use Azure VM as an example of clients.  You can replace the VM keyword with any Azure service such as Azure Frontdoor accessing App Service.
 
 - VM not in Vnet/Subnet.   In this case, it is the public outbound ip address of the VM.   This would be the same if one runs 'what is my ip' service from the VM.
-- VM in Vnet/Subnet **without** Microsoft.Web Service Endpoint enabled.  It is the same as above.
-- VM in Vnet/Subnet **with** Microsoft.Web Service Endpoint enabled.  The client ip will be IPv6 embedded with Vnet/Subnet and private IP info.   This allows App Service owner to author allow/deny ip restriction rules per Vnet/SubNet.
+- VM in Vnet/Subnet **without** Microsoft.Web Service Endpoint enabled AND **without** PrivateLink setup to App service.  It is the same as above.
+- VM in Vnet/Subnet **with** Microsoft.Web Service Endpoint enabled OR **with** PrivateLink setup to App service.  The client ip will be IPv6 embedded with Vnet/Subnet and private IP info.   On the app, the REMOTE_ADDR (client ip) will be internal private ip of the VM (aka. CA or Client Address of IPv6 package).
 
 ### Outbound Ip from App Services
 When App Services access the other services not running in Azure (ie. google.com), the outbound ip (to put another way, the client ip showing up on google.com) will be the **Possible Outbound IP addresses** listed on the Azure Portal. 
